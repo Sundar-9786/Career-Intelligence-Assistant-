@@ -39,6 +39,8 @@ class Settings(BaseSettings):
     cors_origins: list[str] = [
         "http://localhost:3000",
         "http://127.0.0.1:3000",
+        "https://career-intelligence-assistant.web.app",
+        "https://career-intelligence-assistant.firebaseapp.com",
     ]
     cors_origin_regex: str | None = r"^https?://(localhost|127\.0\.0\.1|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+)(:\d+)?$"
 
