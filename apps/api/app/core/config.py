@@ -3,15 +3,19 @@ from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-_ROOT_ENV = Path(__file__).resolve().parents[4] / ".env"
-_API_ENV = Path(__file__).resolve().parents[2] / ".env"
+_CORE_PARENTS = Path(__file__).resolve().parents
+_ENV_FILES = tuple(
+    _CORE_PARENTS[idx] / ".env"
+    for idx in (2, 4)
+    if idx < len(_CORE_PARENTS)
+)
 
 
 class Settings(BaseSettings):
     """Application settings loaded from environment variables or .env files."""
 
     model_config = SettingsConfigDict(
-        env_file=(_API_ENV, _ROOT_ENV),
+        env_file=_ENV_FILES,
         env_file_encoding="utf-8",
         extra="ignore",
     )
