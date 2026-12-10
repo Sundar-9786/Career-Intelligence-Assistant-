@@ -19,7 +19,8 @@ Career_Intelligence_Assistant/
 │
 ├── supabase/
 │   └── migrations/
-│       └── 001_initial_schema.sql     # 5 tables, indexes, FK cascades, and updated_at trigger
+│       ├── 001_initial_schema.sql     # 5 tables, indexes, FK cascades, and updated_at trigger
+│       └── 002_enable_rls.sql         # Enables RLS on all 5 tables & pins trigger search_path
 │
 └── apps/
     ├── api/                           # FastAPI + LangGraph Backend (Cloud Run ready)
@@ -123,6 +124,7 @@ Career_Intelligence_Assistant/
 | File | Use Case |
 | :--- | :--- |
 | `001_initial_schema.sql` | Creates the 5 PostgreSQL tables (`resumes`, `conversations`, `job_postings`, `job_analyses`, `messages`), composite indexes for fast per-user/per-conversation reads, foreign-key `ON DELETE CASCADE` / `ON DELETE SET NULL` rules, and the `trg_messages_touch_conversation` trigger that bumps `conversations.updated_at` whenever a message is inserted. |
+| `002_enable_rls.sql` | Enables Row Level Security on all 5 `public` tables (blocking public `anon`/`sb_publishable_` access while FastAPI uses `service_role`/`sb_secret_` server-side) and pins `SET search_path = ''` on `public.touch_conversation_updated_at`. |
 
 ---
 
