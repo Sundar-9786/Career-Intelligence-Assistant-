@@ -8,7 +8,12 @@ A full-stack AI career workspace built as a monorepo with **Next.js (App Router,
 
 ```text
 Career_Intelligence_Assistant/
+├── .github/
+│   └── workflows/
+│       └── ci-cd.yml                  # CI tests + Cloud Run & Firebase Hosting auto-deploy
+├── .firebaserc                        # Default Firebase project (`career-intelligence-assistant`)
 ├── .gitignore                         # Excludes .env, .venv, node_modules, .next, out, caches
+├── firebase.json                      # Firebase Hosting config serving `apps/web/out`
 ├── PROJECT_STRUCTURE.md               # This architecture, file inventory, and flow guide
 ├── README.md                          # Project overview (reserved for final documentation)
 │
@@ -126,7 +131,7 @@ Career_Intelligence_Assistant/
 | File | Use Case |
 | :--- | :--- |
 | `main.py` | Creates the FastAPI app (`create_app()`), configures CORS (`cors_origins` + `cors_origin_regex`), attaches `X-Request-ID` per request via middleware, maps `AppError` exceptions to JSON responses, mounts `api_router` under `/api/v1`, and serves `/` service metadata. |
-| `core/config.py` | Pydantic `Settings` class loading `.env` from `apps/api/.env` or repo root `.env`. Holds OpenAI model (`gpt-4o-mini`), Groq vision (`qwen/qwen3.8-27b`) and title (`openai/gpt-oss-120b`) models, Supabase credentials, `pdf_render_dpi=200`, `max_vision_pages=3`, and CORS patterns. |
+| `core/config.py` | Pydantic `Settings` class loading `.env` safely across local and container directory depths (`_ENV_FILES`). Holds OpenAI (`gpt-4o-mini`), Groq vision (`qwen/qwen3.8-27b`) and title (`openai/gpt-oss-120b`) models, Supabase credentials, `pdf_render_dpi=200`, `max_vision_pages=3`, and CORS origins (localhost + Firebase Hosting domains). |
 | `core/exceptions.py` | Domain exceptions (`AppError` base, `NotFoundError` 404, `BadRequestError` 400, `ExternalServiceError` 502) handled centrally in `main.py`. |
 | `core/logging.py` | `JsonLogFormatter` emitting structured Cloud Run-compatible JSON logs enriched with the active `request_id_ctx`. |
 | `dependencies/services.py` | FastAPI dependency injection providers (`get_compiled_graph`, `get_resume_service`, `get_conversation_service`) wiring repositories, settings, and LLMs. |
@@ -333,3 +338,30 @@ erDiagram
         timestamptz created_at
     }
 ```
+
+---
+
+### I. CI/CD & Hosting Configuration (Root)
+
+| File | Use Case |
+| :--- | :--- |
+| `.github/workflows/ci-cd.yml` | Runs `test-api` (`uv run pytest tests -v`) and `test-web` (`npx tsc --noEmit`) on pushes/PRs to `main`, then on `main` pushes builds & deploys `apps/api` to Cloud Run (`asia-south1`, `--min-instances=0`, `--max-instances=2`, `--memory=512Mi`) and builds `apps/web` with the live Cloud Run URL to deploy `apps/web/out` to Firebase Hosting. |
+| `firebase.json` | Configures Firebase Hosting to serve the static export directory `apps/web/out` while ignoring config and `node_modules`. |
+| `.firebaserc` | Maps the default Firebase CLI/deploy project alias to `career-intelligence-assistant`. |
+
+---
+
+### Flow 5 — CI/CD & Production Deployment Architecture
+
+```mermaid
+flowchart LR
+    Push["git push -> main"] --> Tests["test-api (pytest) + test-web (tsc)"]
+    Tests -->|"Pass"| BuildAPI["Docker Build & Push -> Artifact Registry (asia-south1)"]
+    BuildAPI --> CloudRun["Deploy career-api -> Cloud Run (min=0, max=2)"]
+    CloudRun -->|"Injects live API URL"| BuildWeb["Next.js Static Export (apps/web/out)"]
+    BuildWeb --> Firebase["Deploy live -> Firebase Hosting (career-intelligence-assistant.web.app)"]
+```
+
+1. **Automated Testing:** Every push or pull request to `main` validates backend unit/integration tests and frontend TypeScript compilation.
+2. **Backend Deployment (`asia-south1`):** Only pushes (or manual `workflow_dispatch`) to `main` build `apps/api/Dockerfile`, push to Artifact Registry (`career-repo`), and deploy `career-api` with free-tier guardrails (`--min-instances=0`, `--max-instances=2`).
+3. **Frontend Deployment:** `deploy-web` injects `deploy-api`'s live Cloud Run URL into `NEXT_PUBLIC_API_URL`, exports static files into `apps/web/out`, and publishes them to `https://career-intelligence-assistant.web.app`.
