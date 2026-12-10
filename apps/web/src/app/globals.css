@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+:root {
+  --bg-app: #090d16;
+  --bg-surface: #111827;
+  --bg-elevated: #1a2334;
+  --border-subtle: #243047;
+  --text-primary: #f1f5f9;
+  --text-muted: #94a3b8;
+}
+
+body {
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+/* Custom subtle scrollbars for chat & insights panels */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2b3954;
+  border-radius: 9999px;
+}
+
+/* ChatGPT-style GitHub-Flavored Markdown typography for assistant responses */
+.prose-chat {
+  color: #e2e8f0;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.prose-chat > *:first-child {
+  margin-top: 0;
+}
+
+.prose-chat > *:last-child {
+  margin-bottom: 0;
+}
+
+.prose-chat h1,
+.prose-chat h2,
+.prose-chat h3,
+.prose-chat h4 {
+  color: #f8fafc;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.prose-chat h1 {
+  font-size: 1.15rem;
+  margin: 1.1rem 0 0.5rem;
+}
+
+.prose-chat h2 {
+  font-size: 1.05rem;
+  margin: 1.1rem 0 0.5rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid rgba(51, 65, 85, 0.65);
+}
+
+.prose-chat h3 {
+  font-size: 0.96rem;
+  margin: 0.95rem 0 0.4rem;
+  color: #c7d2fe;
+}
+
+.prose-chat h4 {
+  font-size: 0.9rem;
+  margin: 0.8rem 0 0.3rem;
+}
+
+.prose-chat p {
+  margin: 0.55rem 0;
+}
+
+.prose-chat ul {
+  list-style-type: disc;
+  padding-left: 1.35rem;
+  margin: 0.5rem 0;
+}
+
+.prose-chat ol {
+  list-style-type: decimal;
+  padding-left: 1.4rem;
+  margin: 0.5rem 0;
+}
+
+.prose-chat ul ul {
+  list-style-type: circle;
+  margin: 0.3rem 0;
+}
+
+.prose-chat li {
+  margin: 0.32rem 0;
+}
+
+.prose-chat li > p {
+  margin: 0.2rem 0;
+}
+
+.prose-chat strong {
+  color: #f8fafc;
+  font-weight: 600;
+}
+
+.prose-chat a {
+  color: #818cf8;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.prose-chat a:hover {
+  color: #a5b4fc;
+}
+
+.prose-chat hr {
+  border: 0;
+  border-top: 1px solid rgba(51, 65, 85, 0.75);
+  margin: 0.95rem 0;
+}
+
+.prose-chat blockquote {
+  margin: 0.75rem 0;
+  padding: 0.55rem 0.9rem;
+  border-left: 3px solid #6366f1;
+  background: rgba(99, 102, 241, 0.08);
+  border-radius: 0 0.5rem 0.5rem 0;
+  color: #cbd5e1;
+}
+
+.prose-chat code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.82em;
+  background: rgba(30, 41, 59, 0.9);
+  color: #c7d2fe;
+  padding: 0.14rem 0.38rem;
+  border-radius: 0.35rem;
+}
+
+.prose-chat pre {
+  margin: 0.75rem 0;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  border-radius: 0.65rem;
+  border: 1px solid rgba(51, 65, 85, 0.75);
+  background: #090f1d;
+}
+
+.prose-chat pre code {
+  background: transparent;
+  padding: 0;
+  color: #e2e8f0;
+  font-size: 0.82rem;
+}
+
+.prose-chat-table-wrap {
+  margin: 0.85rem 0;
+  overflow-x: auto;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(51, 65, 85, 0.8);
+  background: rgba(15, 23, 42, 0.65);
+}
+
+.prose-chat table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  text-align: left;
+}
+
+.prose-chat th {
+  background: rgba(30, 41, 59, 0.85);
+  color: #f1f5f9;
+  font-weight: 600;
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid rgba(51, 65, 85, 0.85);
+  white-space: nowrap;
+}
+
+.prose-chat td {
+  padding: 0.55rem 0.75rem;
+  border-top: 1px solid rgba(30, 41, 59, 0.85);
+  color: #cbd5e1;
+  vertical-align: top;
+}
+
+.prose-chat tbody tr:nth-child(even) {
+  background: rgba(15, 23, 42, 0.45);
+}
