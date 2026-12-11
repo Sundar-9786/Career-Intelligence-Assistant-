@@ -11,7 +11,7 @@ COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
 
 # Install runtime dependencies first for better Docker layer caching
 COPY pyproject.toml uv.lock* ./
-RUN uv sync --no-dev --no-install-project
+RUN uv sync --no-dev --no-install-project --no-cache
 
 # Copy application source
 COPY app ./app
