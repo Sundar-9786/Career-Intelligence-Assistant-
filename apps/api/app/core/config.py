@@ -26,7 +26,8 @@ class Settings(BaseSettings):
 
     # LLM providers
     openai_api_key: str = ""
-    openai_model: str = "gpt-4o-mini"
+    #openai_model: str = "gpt-4o-mini"
+    openai_model: str = "gpt-6-luna"
     groq_api_key: str = ""
     groq_vision_model: str = "qwen/qwen3.8-27b"
     groq_title_model: str = "openai/gpt-oss-120b"
